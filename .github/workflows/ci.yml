@@ -137,3 +137,6 @@ jobs:
           done
           echo "The API did not report Healthy after deploying." >&2
           exit 1
+      - name: Smoke test (Python)
+        # Full post-deploy check: Salesforce-backed reads, anonymous writes refused, web app loads.
+        run: python3 scripts/smoke_test.py

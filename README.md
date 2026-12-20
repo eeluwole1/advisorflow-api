@@ -100,6 +100,13 @@ manifest/  scripts/               Salesforce retrieval manifest and helper scrip
 docs/                             Requirements, ADRs, API contract, testing, runbooks
 ```
 
+## Scripts
+
+| Script | What it does |
+| --- | --- |
+| `scripts/retrieve-baseline.ps1`, `.sh` | Sign in to the Salesforce org if needed and retrieve its configuration from `manifest/baseline-package.xml` into `force-app/` (Windows, macOS and Linux). |
+| `scripts/smoke_test.py` | Post-deployment smoke test: `/health` (with cold-start retries), every public read endpoint returns 200 with JSON (which proves the API reaches Salesforce), an anonymous write is refused with 401/403 (nothing is created), and the web app loads. Exits 1 on any failure. `python scripts/smoke_test.py`. CI runs it after every deploy to main. |
+
 ## Documentation
 
 - [Architecture decisions](docs/architecture/decisions.md)
